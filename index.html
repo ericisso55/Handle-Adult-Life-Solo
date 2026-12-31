@@ -1099,13 +1099,13 @@
     const STORAGE_RESET = 'adult_solo_reset_v1';
 
     function safeGet(k, fallback) {
-      try { const v = safeGet(k); return v !== null ? v : fallback; } catch (e) { return fallback; }
+      try { const v = window.localStorage.getItem(k); return v !== null ? v : fallback; } catch (e) { return fallback; }
     }
     function safeSet(k, v) {
-      try { safeSet(k, v); } catch (e) {}
+      try { window.localStorage.setItem(k, v); } catch (e) {}
     }
     function safeRemove(k) {
-      try { safeRemove(k); } catch (e) {}
+      try { window.localStorage.removeItem(k); } catch (e) {}
     }
     let isUnlocked = safeGet(STORAGE_UNLOCK, 'false') === 'true';
 
@@ -1498,7 +1498,7 @@
           score: fHome,
           low: { what: 'You maintain a livable home, decent nutrition, and preventative health without needing anyone to nag you.', trigger: 'Travel-heavy months or burnout stretches.', shift: 'Keep a stocked 3-day sick kit on hand year-round.' },
           mid: { what: 'Your home and health run in bursts—great for two weeks, then collapsing into takeout and clutter when work spikes.', trigger: 'Decision fatigue at 7 PM after a long workday.', shift: 'Keep 3 zero-effort emergency meals in your freezer so exhaustion doesn’t default to $40 delivery.' },
-          high: { what: 'Without external structure, basic self-care (groceries, checkups, cleaning) drops off sharply.', trigger: 'Feeling like "it doesn't matter since nobody is watching."', shift: 'Pick 3 physical baseline items from Tab 5 (med kit, dentist booking, 10-min nightly reset).' }
+          high: { what: 'Without external structure, basic self-care (groceries, checkups, cleaning) drops off sharply.', trigger: 'Feeling like "it doesn’t matter since nobody is watching."', shift: 'Pick 3 physical baseline items from Tab 5 (med kit, dentist booking, 10-min nightly reset).' }
         },
         {
           name: '4. Solo Crisis & Emotional Regulation',
